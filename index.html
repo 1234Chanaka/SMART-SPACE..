@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>SMAT SPACE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --blue-dark: #0b1c2d;
+      --blue-main: #0d47a1;
+      --blue-light: #1976d2;
+      --gold-main: #fbc02d;
+      --gold-dark: #c49000;
+      --white-soft: #f5f7fa;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0 10px 40px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: space-between;
+
+      background-image: url("https://static.vecteezy.com/system/resources/previews/001/882/531/original/dark-blue-technology-background-free-vector.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+      color: var(--gold-main);
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 1.9rem;
+      color: var(--gold-main);
+    }
+
+    /* Login Form */
+    #loginForm {
+      max-width: 400px;
+      margin: 80px auto 20px;
+      background: rgba(11, 28, 45, 0.95);
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      border: 1px solid var(--gold-main);
+    }
+
+    #loginForm input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--gold-main);
+      background: #0f2a44;
+      color: var(--white-soft);
+      outline: none;
+    }
+
+    #loginForm button {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: var(--blue-dark);
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #loginForm button:hover {
+      opacity: 0.9;
+    }
+
+    /* Dashboard */
+    #dashboard {
+      display: none;
+    }
+
+    .relay-container {
+      max-width: 960px;
+      margin: 20px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .relay-card {
+      background: rgba(11, 28, 45, 0.9);
+      padding: 20px;
+      margin: 15px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      width: 220px;
+      color: var(--white-soft);
+      border: 1px solid var(--gold-main);
+    }
+
+    .relay-card h2 {
+      color: var(--gold-main);
+    }
+
+    .relay-card button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 90%;
+      border: none;
+      border-radius: 10px;
+      color: var(--gold-main);
+      background: linear-gradient(135deg, var(--blue-light), var(--blue-main));
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+
+    .relay-card button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+     #logoutBtn {
+      max-width: 300px;
+      width: 90%;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 15px auto;
+      display: block;
+      color: var(--blue-dark);
+      font-weight: bold;
+    }
+
+    
+    }
+
+    #logoutBtn {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+    }
+
+    footer {
+      font-size: 0.9rem;
+      color: var(--gold-main);
+      padding: 10px 0;
+    }
+
+    /* MOBILE COMPACT MODE */
+@media (max-width: 600px) {
+
+  h1 {
+    font-size: 1.3rem;
+    margin-top: 15px;
+  }
+
+  .relay-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .relay-card {
+    width: 100%;
+    padding: 12px 8px;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  .relay-card h2 {
+    font-size: 0.9rem;
+    margin: 5px 0;
+  }
+
+  .relay-card p {
+    font-size: 0.75rem;
+    margin: 4px 0;
+  }
+
+  .relay-card button {
+    font-size: 0.75rem;
+    padding: 6px;
+    width: 100%;
+  }
+
+  #allOffBtn,
+  #logoutBtn {
+    font-size: 0.8rem;
+    padding: 8px;
+    margin: 8px auto;
+  }
+
+  footer {
+    font-size: 0.7rem;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <h1>SMART SPACE</h1>
+
+  <div id="loginForm">
+    <input type="email" id="email" placeholder="Enter Email" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+    <button id="loginBtn">Login</button>
+  </div>
+
+  <div id="dashboard">
+    <div class="relay-container">
+
+      <div class="relay-card">
+        <h2>LOCK</h2>
+        <p>Status: <span id="status1">Loading...</span></p>
+        <button id="btn1">Toggle</button>
+      </div>
+
+      <div class="relay-card">
+        <h2>UNLOCK</h2>
+        <p>Status: <span id="status2">Loading...</span></p>
+        <button id="btn2">Toggle</button>
+      </div>
+
+      <div class="relay-card">
+        <h2>ENGINE OFF</h2>
+        <p>Status: <span id="status3">Loading...</span></p>
+        <button id="btn3">Toggle</button>
+      </div>
+
+      <div class="relay-card">
+        <h2>PARKING LIGHT</h2>
+        <p>Status: <span id="status4">Loading...</span></p>
+        <button id="btn4">Toggle</button>
+      </div>
+
+    </div>
+
+
+    <button id="logoutBtn">LOGOUT</button>
+  </div>
+
+  <footer>
+    Created by CHANAKA
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyD0YRMfJeLWRbRhTz6sVldri0sWrA7xtKQ",
+      authDomain: "esp32--relay-control.firebaseapp.com",
+      databaseURL: "https://esp32--relay-control-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "esp32--relay-control",
+      storageBucket: "esp32--relay-control.appspot.com",
+      messagingSenderId: "980828548736",
+      appId: "1:980828548736:web:30645c677aa84d91070065"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    const allowedEmail = "abijayasinghe@gmail.com";
+    const allowedPassword = "ABI12340";
+
+    const loginForm = document.getElementById("loginForm");
+    const dashboard = document.getElementById("dashboard");
+
+    document.getElementById("loginBtn").onclick = () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (email === allowedEmail && password === allowedPassword) {
+        firebase.auth().signInWithEmailAndPassword(email, password)
+          .then(() => {
+            loginForm.style.display = "none";
+            dashboard.style.display = "block";
+            startRelayControl();
+          })
+          .catch(err => alert(err.message));
+      } else {
+        alert("Invalid credentials");
+      }
+    };
+
+    function startRelayControl() {
+      const db = firebase.database();
+      const relays = ["LOCK", "UNLOCK", "ENGINE_OFF", "PARKINGLIGHT_ON"];
+
+      relays.forEach((name, i) => {
+        const status = document.getElementById(`status${i+1}`);
+        const btn = document.getElementById(`btn${i+1}`);
+        const ref = db.ref("/" + name);
+
+        ref.on("value", snap => {
+          const state = snap.val();
+          status.innerText = state ? "ON" : "OFF";
+        });
+
+        btn.onclick = () => ref.get().then(s => ref.set(!s.val()));
+      });
+
+      document.getElementById("allOffBtn").onclick = () => {
+        relays.forEach(r => db.ref("/" + r).set(false));
+      };
+    }
+
+    document.getElementById("logoutBtn").onclick = () => {
+      firebase.auth().signOut().then(() => {
+        dashboard.style.display = "none";
+        loginForm.style.display = "block";
+      });
+    };
+  </script>
+
+</body>
+</html>
